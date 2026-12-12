@@ -16,12 +16,12 @@ Spring Boot 六边形架构（Ports & Adapters）参考实现。
 
 | 选型项 | 本项目状态 | 规范出处 |
 |---|---|---|
-| 业务异常表达模式 | **模式 A（类型化领域异常）**：`domain/exception/` + `CODE` 常量 | `exception-handling.md` §2.1 |
+| 业务异常表达模式 | **模式 A（类型化领域异常）**：`domain/exception/` + `CODE` 常量 | `exception-handling.md` §1 |
 | ApiResponse 信封 | 含 `errors[]` 标准结构（与代码一致） | `api-conventions.md` |
-| NullAway + Error Prone | **未接入**；接入时按 `java-coding-standard.md` §4.2 步骤（先 WARN 后 ERROR） | `java-coding-standard.md` §4.2 |
-| lombok.config | 未创建；启用 `@Nullable` 构造器复制路径时按 §5.2 先创建（`copyableAnnotations`）；`lombok.addNullAnnotations = jspecify` 未启用 | `java-coding-standard.md` §5.2 |
-| 错误消息外化（i18n） | **强制策略**：注解只写消息键（`<域>.<字段>.<约束>` 三段式），存量中文字面量收敛到资源文件 | `validation.md` §2.10 |
-| 模块结构 | 当前单模块；按 `architecture.md` §11 时机演进 | `architecture.md` §11 |
+| NullAway + Error Prone | **未接入**；接入时按 `docs/guides/spring-boot-recipes.md` §4.1 步骤（先 WARN 后 ERROR） | `docs/guides/spring-boot-recipes.md` §4.1 |
+| lombok.config | 未创建；启用 `@Nullable` 构造器复制路径时按 §5.2 先创建（`copyableAnnotations`）；`lombok.addNullAnnotations = jspecify` 未启用 | `java-coding-standard.md` §4、`docs/guides/spring-boot-recipes.md` §4.1 |
+| 错误消息外化（i18n） | **强制策略**：注解只写消息键（`<域>.<字段>.<约束>` 三段式），存量中文字面量收敛到资源文件 | `validation.md` §3、`docs/guides/spring-boot-recipes.md` §2.4 |
+| 模块结构 | 当前单模块；出现编译瓶颈或需编译期隔离时演进 | `skills/setup-rules/SKILL.md`「架构变体」（`modular-monolith`） |
 
 ## 技术栈
 
@@ -50,4 +50,4 @@ mvn spring-boot:run   # 本地运行（需 localhost:3306 MySQL，库名 hexagon
 
 - 需求：`docs/requirements/`（模板：`docs/templates/requirement-template.md`）
 - 设计：`docs/design/api-spec-v1.md`、`docs/design/domain-model.md`
-- 新增业务模块 Checklist：`.claude/rules/architecture.md` §10（Domain → Application → Infrastructure → Web → Test 五阶段）
+- 新增业务模块顺序：`.claude/rules/architecture.md` §4（每层先写该层失败测试；Domain Port/Entity → UseCase 与 DTO → Service → Adapter/ClientImpl → Controller → Flyway 迁移）
